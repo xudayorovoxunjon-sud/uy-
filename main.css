@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  padding: 50px 70px;
+  border: 2px solid cyan;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 25px cyan;
+  animation: fadeInScale 1s ease-out forwards, glowPulse 3s infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.vazifa-title {
+  font-size: 72px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: white;
+  text-shadow: 0 0 15px cyan, 0 0 30px deepskyblue;
+  animation: floatText 3s ease-in-out infinite;
+}
+
+.vazifa-subtitle {
+  margin-top: 20px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: lightgray;
+  opacity: 0;
+  animation: fadeUp 1s ease-out 0.5s forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatText {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    box-shadow: 0 0 15px cyan;
+  }
+  to {
+    box-shadow: 0 0 40px deepskyblue, 0 0 60px cyan;
+  }
+}
